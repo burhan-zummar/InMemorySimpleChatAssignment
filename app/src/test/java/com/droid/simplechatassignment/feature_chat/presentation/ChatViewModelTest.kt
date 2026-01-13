@@ -100,4 +100,25 @@ class ChatViewModelTest {
         val autoReplies = messages.filter { !it.isUser }
         assertEquals(1, autoReplies.size)
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `delete message should remove both user and auto reply`() = runTest {
+        viewModel.sendMessage("U1")
+        viewModel.sendMessage("U2")
+
+        advanceTimeBy(5001L)
+
+        val messages = viewModel.messages.value
+        assertEquals(4, messages.size)
+
+        val reply = messages.first()
+        viewModel.deleteMessages(reply.id) // deletes both user and auto reply
+
+        advanceTimeBy(1L)
+
+        // List should be updated with 2 messages
+        val updatedMessages = viewModel.messages.value
+        assertEquals(2, updatedMessages.size)
+    }
 }

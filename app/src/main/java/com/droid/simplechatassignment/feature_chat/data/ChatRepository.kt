@@ -16,4 +16,11 @@ class ChatRepository {
     }
 
     fun getMessages(): List<ChatMessage> = messages.toList()
+
+    // deletes both messages, user and reply, associated with the id
+    fun deleteMessages(id: String) {
+        messages.removeAll {
+            it.id == id
+        }
+    }
 }
